@@ -1,0 +1,142 @@
+/* 1. Importamos las variables primero */
+@import 'variables.css';
+
+/* 2. Estilos generales de la página */
+body {
+    font-family: var(--tipo-letra);
+    background-color: var(--fondo-web);
+    color: var(--texto-principal);
+    margin: 0;
+    padding: 20px;
+}
+
+
+.grid-principal {
+    display: grid;
+    gap: 20px;
+
+    /* MÓVIL (Menos de 700px): Todo en 1 columna */
+    grid-template-columns: 1fr; /* esto significa fraccion */
+    grid-auto-rows: auto;
+
+    max-width: 1200px;/* Que no se estire infinito en pantallas gigantes */
+    margin: 0 auto; /* Al poner el max , se va a la izquierda por lo que lo centro  */
+}
+
+
+.tarjeta {
+    background-color: var(--fondo-tarjeta);
+    border-radius: var(--borde-redondo);
+    padding: 30px;
+    overflow: hidden;/* Para que la imagen no se salga de las esquinas */
+    
+
+    /* Usamos Flex para organizar lo de dentro (titulo, foto...) */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    & h3 {
+        font-size: 1.8rem;
+        margin: 0;
+    }
+
+    & h4 {
+        color: var(--texto-secundario);
+        margin: 0 0 10px 0;
+    }
+
+    & .texto-gigante {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: var(--color-azul);
+        margin: 0;
+    }
+
+    & .texto-peque {
+        color: var(--texto-secundario);
+        font-size: 0.9rem;
+    }
+}
+
+/* Clases extra para tarjetas especificas */
+.centrada {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.tarjeta-color {
+    background: linear-gradient(135deg, #ff0055, #0071e3);
+
+    & h4 {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    & .blanco {
+        color: white;
+    }
+}
+
+
+.img-producto {
+    width: 100%;
+    object-fit: cover;/* Recorta la imagen para que encaje bien */
+    border-radius: 12px;
+}
+
+.img-grande {
+    max-height: 250px;
+    margin-top: 20px;
+}
+
+.img-alta {
+    height: 100%;
+    max-height: 300px;
+}
+
+.img-chip {
+    width: 100px;
+    height: 100px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.grid-puertos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 columnas internas */
+    gap: 10px;
+    align-items: center;
+
+    & .mini-caja {
+        background-color: var(--fondo-web);
+        padding: 15px 5px;
+        text-align: center;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+}
+
+
+
+@media (min-width: 700px) {
+    .grid-principal {
+        /* Creamos 3 columnas */
+        grid-template-columns: repeat(3, 1fr);
+
+        grid-auto-rows: minmax(140px, auto);
+    }
+
+    /* Clases para estirar las cajas */
+    .ocupa-2-col {
+        grid-column: span 2;
+    }
+
+    .ocupa-2-filas {
+        grid-row: span 2;
+    }
+
+
+}
